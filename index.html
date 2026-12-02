@@ -6,7 +6,7 @@
 <title>Suraj Pawar — AI Product Builder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,WONK@9..144,400..700,0&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,WONK@9..144,400..700,0&family=DM+Serif+Display&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --void:#0b0912; --void2:#141020;
@@ -96,6 +96,7 @@
   .hero h1 .l{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-40deg);
     animation:drop .8s cubic-bezier(.2,.8,.2,1) forwards}
   @keyframes drop{to{opacity:1;transform:none}}
+  .hero h1 .l.jfix{font-family:'DM Serif Display',var(--serif);font-weight:400;font-variation-settings:normal;margin-left:.02em}
   .hero h1 .shine{background:linear-gradient(110deg,var(--violet-lt) 10%,var(--cyan) 50%,var(--violet-lt) 90%);
     background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
   .hero h1 .l.shine{animation:drop .8s cubic-bezier(.2,.8,.2,1) forwards,shine 6s linear infinite}
@@ -648,7 +649,7 @@
   words.forEach(function(w,wi){
     html+='<span class="word">';
     for(var j=0;j<w.length;j++){
-      var cls = wi>0 ? 'l shine' : 'l';
+      var cls = (wi>0 ? 'l shine' : 'l') + (w[j]==='J' ? ' jfix' : '');
       html+='<span class="'+cls+'" style="animation-delay:'+(0.15+idx*0.05)+'s">'+w[j]+'</span>';
       idx++;
     }
